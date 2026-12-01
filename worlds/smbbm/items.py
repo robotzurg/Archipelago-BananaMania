@@ -120,6 +120,57 @@ SMB2_WORLD_UNLOCKS = [
     "World 10: Dr. Bad-Boon's Base"
 ]
 
+ITEM_GROUPS = {
+    "SMB2 World Unlocks": {
+        "Progressive World Unlock",
+        *SMB2_WORLD_UNLOCKS
+    },
+    "Challenge Mode Unlocks": {
+        "SMB1 Casual Challenge Mode",
+        "SMB1 Normal Challenge Mode",
+        "SMB1 Expert Challenge Mode",
+        "SMB1 Master Challenge Mode",
+        "SMB2 Casual Challenge Mode",
+        "SMB2 Normal Challenge Mode",
+        "SMB2 Expert Challenge Mode",
+        "SMB2 Master Challenge Mode"
+    },
+    "Side Mode Unlocks": {
+        "Reverse Mode",
+        "Dark Banana Mode",
+        "Golden Banana Mode",
+        "Original Stages Mode",
+        "Deluxe Mode",
+        "Deluxe Beginner Stages Pack",
+        "Deluxe Advanced Stages Pack",
+        "Deluxe EX Stages Pack"
+    },
+    "Gimmicks": {
+        "Normal Switches",
+        "Wormholes",
+        "Fast Switches",
+        "Pause Switches",
+        "Progressive Time Increase",
+        "+10 Time Bonus",
+        "+20 Time Bonus",
+        "+30 Time Bonus",
+    },
+    "Characters": {
+        "AiAi",
+        "MeeMee",
+        "Baby",
+        "GonGon",
+        "YanYan",
+        "Doctor",
+        "Jam",
+        "Jet",
+        "Sonic",
+        "Tails",
+        "Beat",
+        "Kiryu"
+    }
+}
+
 class BananaManiaItem(Item):
     game = "Super Monkey Ball Banana Mania"
 

@@ -23,6 +23,8 @@ class BananaManiaWorld(World):
     location_name_to_id = locations.get_location_names_with_ids()
     item_name_to_id = items.ITEM_NAME_TO_ID
 
+    item_name_groups = items.ITEM_GROUPS
+
     origin_region_name = "Menu"
 
     ut_can_gen_without_yaml = True
