@@ -30,6 +30,7 @@ class BananaManiaWorld(World):
     ut_can_gen_without_yaml = True
 
     def custom_ut_sort(self, region_label: str, location_label: str) -> str | int:
+        
         sorting_key: str | int = self.location_name_to_id[location_label]
         return sorting_key
 

@@ -2608,7 +2608,7 @@ MISSION_DATA_DICT: dict[str, RegionData] = {
 CATEGORY_DATA_DICT: dict[str, CategoryData] = {
     "Deluxe Mode":
         CategoryData(
-            100000, "Deluxe Mode",
+            2000, "Deluxe Mode",
             HasAny("Deluxe Beginner Stages Pack", "Deluxe Advanced Stages Pack", "Deluxe EX Stages Pack", options=[OptionFilter(DeluxeUnlockStyle, DeluxeUnlockStyle.option_packs)]) \
             | Has("Deluxe Mode", options=[OptionFilter(DeluxeUnlockStyle, DeluxeUnlockStyle.option_all)]),
             
@@ -2626,7 +2626,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "Reverse Mode":
         CategoryData(
-            110000, "Reverse Mode", Has("Reverse Mode"), MISSION_DATA_DICT["Reverse Mode"].stage_data,
+            5000, "Reverse Mode", Has("Reverse Mode"), MISSION_DATA_DICT["Reverse Mode"].stage_data,
             [
                 MissionData(MissionType.CLEAR, [], 1, category_mission=True),
                 MissionData(MissionType.TURNING_POINT, [], 5, category_mission=True),
@@ -2635,7 +2635,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "Dark Banana Mode":
         CategoryData(
-            120000, "Dark Banana Mode", Has("Dark Banana Mode"), MISSION_DATA_DICT["Dark Banana Mode"].stage_data,
+            6000, "Dark Banana Mode", Has("Dark Banana Mode"), MISSION_DATA_DICT["Dark Banana Mode"].stage_data,
             [
                 MissionData(MissionType.CLEAR, [], 1, category_mission=True),
                 MissionData(MissionType.TURNING_POINT, [], 5, category_mission=True),
@@ -2644,7 +2644,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "Golden Banana Mode":
         CategoryData(
-            130000, "Golden Banana Mode", Has("Golden Banana Mode"), MISSION_DATA_DICT["Golden Banana Mode"].stage_data,
+            7000, "Golden Banana Mode", Has("Golden Banana Mode"), MISSION_DATA_DICT["Golden Banana Mode"].stage_data,
             [
                 MissionData(MissionType.CLEAR, [], 1, category_mission=True),
                 MissionData(MissionType.TURNING_POINT, [], 5, category_mission=True),
@@ -2653,7 +2653,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "Original Stages Mode":
         CategoryData(
-            140000, "Original Stages Mode", Has("Original Stages Mode"), MISSION_DATA_DICT["Original Stages Mode"].stage_data,
+            8000, "Original Stages Mode", Has("Original Stages Mode"), MISSION_DATA_DICT["Original Stages Mode"].stage_data,
             [
                 MissionData(MissionType.CLEAR, [], 1, category_mission=True),
                 MissionData(MissionType.TURNING_POINT, [], 12, category_mission=True),
@@ -2662,7 +2662,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "SMB1 Casual":
         CategoryData(
-            200000, "SMB1 Casual", Has("SMB1 Casual Challenge Mode"), MISSION_DATA_DICT["SMB1 Casual"].stage_data,
+            9000, "SMB1 Casual", Has("SMB1 Casual Challenge Mode"), MISSION_DATA_DICT["SMB1 Casual"].stage_data,
             [
                 MissionData(MissionType.CHALLENGE_CLEAR,        [], category_mission=True, challenge_category_mission=True),
                 MissionData(MissionType.CHALLENGE_CLEAR_EXTRA,  [], 10, category_mission=True, challenge_category_mission=True),
@@ -2670,7 +2670,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "SMB1 Normal":
         CategoryData(
-            210000, "SMB1 Normal", Has("SMB1 Normal Challenge Mode"), MISSION_DATA_DICT["SMB1 Normal"].stage_data,
+            10000, "SMB1 Normal", Has("SMB1 Normal Challenge Mode"), MISSION_DATA_DICT["SMB1 Normal"].stage_data,
             [
                 MissionData(MissionType.CHALLENGE_CLEAR,        [], category_mission=True, challenge_category_mission=True),
                 MissionData(MissionType.CHALLENGE_CLEAR_EXTRA,  [], 30, category_mission=True, challenge_category_mission=True),
@@ -2678,7 +2678,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "SMB1 Expert":
         CategoryData(
-            220000, "SMB1 Expert", Has("SMB1 Expert Challenge Mode"), MISSION_DATA_DICT["SMB1 Expert"].stage_data,
+            11000, "SMB1 Expert", Has("SMB1 Expert Challenge Mode"), MISSION_DATA_DICT["SMB1 Expert"].stage_data,
             [
                 MissionData(MissionType.CHALLENGE_CLEAR,        [], category_mission=True, challenge_category_mission=True),
                 MissionData(MissionType.CHALLENGE_CLEAR_EXTRA,  [], 99, category_mission=True, challenge_category_mission=True),
@@ -2686,7 +2686,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "SMB1 Master":
         CategoryData(
-            230000, "SMB1 Master", Has("SMB1 Master Challenge Mode"), MISSION_DATA_DICT["SMB1 Master"].stage_data,
+            12000, "SMB1 Master", Has("SMB1 Master Challenge Mode"), MISSION_DATA_DICT["SMB1 Master"].stage_data,
             [
                 MissionData(MissionType.CHALLENGE_CLEAR,        [], category_mission=True, challenge_category_mission=True),
                 MissionData(MissionType.CHALLENGE_CLEAR_EXTRA,  [], 50, category_mission=True, challenge_category_mission=True),
@@ -2694,7 +2694,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "SMB2 Casual":
         CategoryData(
-            300000, "SMB2 Casual", Has("SMB2 Casual Challenge Mode"), MISSION_DATA_DICT["SMB2 Casual"].stage_data,
+            13000, "SMB2 Casual", Has("SMB2 Casual Challenge Mode"), MISSION_DATA_DICT["SMB2 Casual"].stage_data,
             [
                 MissionData(MissionType.CHALLENGE_CLEAR,        [], category_mission=True, challenge_category_mission=True),
                 MissionData(MissionType.CHALLENGE_CLEAR_EXTRA,  [], 10, category_mission=True, challenge_category_mission=True),
@@ -2702,7 +2702,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "SMB2 Normal":
         CategoryData(
-            310000, "SMB2 Normal", Has("SMB2 Normal Challenge Mode"), MISSION_DATA_DICT["SMB2 Normal"].stage_data,
+            14000, "SMB2 Normal", Has("SMB2 Normal Challenge Mode"), MISSION_DATA_DICT["SMB2 Normal"].stage_data,
             [
                 MissionData(MissionType.CHALLENGE_CLEAR,        [], category_mission=True, challenge_category_mission=True),
                 MissionData(MissionType.CHALLENGE_CLEAR_EXTRA,  [], 30, category_mission=True, challenge_category_mission=True),
@@ -2710,7 +2710,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "SMB2 Expert":
         CategoryData(
-            320000, "SMB2 Expert", Has("SMB2 Expert Challenge Mode"), MISSION_DATA_DICT["SMB2 Expert"].stage_data,
+            15000, "SMB2 Expert", Has("SMB2 Expert Challenge Mode"), MISSION_DATA_DICT["SMB2 Expert"].stage_data,
             [
                 MissionData(MissionType.CHALLENGE_CLEAR,        [], category_mission=True, challenge_category_mission=True),
                 MissionData(MissionType.CHALLENGE_CLEAR_EXTRA,  [], 99, category_mission=True, challenge_category_mission=True),
@@ -2718,7 +2718,7 @@ CATEGORY_DATA_DICT: dict[str, CategoryData] = {
         ),
     "SMB2 Master":
         CategoryData(
-            330000, "SMB2 Master", Has("SMB2 Master Challenge Mode"), MISSION_DATA_DICT["SMB2 Master"].stage_data,
+            16000, "SMB2 Master", Has("SMB2 Master Challenge Mode"), MISSION_DATA_DICT["SMB2 Master"].stage_data,
             [
                 MissionData(MissionType.CHALLENGE_CLEAR,        [], category_mission=True, challenge_category_mission=True),
                 MissionData(MissionType.CHALLENGE_CLEAR_EXTRA,  [], 70, category_mission=True, challenge_category_mission=True),
