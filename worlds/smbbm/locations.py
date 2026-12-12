@@ -1,14 +1,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Set
 
 from BaseClasses import Location
 from . import items
 from .regions import WORLD_REGIONS, SMB2_WORLD_REGIONS, CHALLENGE_REGIONS
 from .mission_data import MISSION_DATA_DICT, CATEGORY_DATA_DICT, MissionType, StageData
-from rule_builder.rules import CanReachLocation, HasAny, Or, OptionFilter, Has, Rule, AtLeast
-from .options import DeluxeUnlockStyle
+from rule_builder.rules import CanReachLocation, Has, Rule, AtLeast
 
 if TYPE_CHECKING:
     from .world import BananaManiaWorld

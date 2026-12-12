@@ -7,9 +7,6 @@ from BaseClasses import Item, ItemClassification
 if TYPE_CHECKING:
     from .world import BananaManiaWorld
 
-# TODO: MAKE FILLER ITEMS AND ALSO MAKE THE TIME THINGS USEFUL
-# MAKE THEM CONFIGURABLE IN TERMS OF WEIGHT AND AMOUNT
-
 ITEM_NAME_TO_ID = {
     "Progressive World Unlock": 1,
     "World 2: Volcanic Magma": 2,
@@ -56,7 +53,20 @@ ITEM_NAME_TO_ID = {
     "Sonic": 409,
     "Tails": 410,
     "Beat": 411,
-    "Kiryu": 412
+    "Kiryu": 412,
+    # The below is silly nothing banana filler names
+    "Banana Split": 413,
+    "Banana Peel": 414,
+    "Banana Bread": 415,
+    "Banana Milkshake": 416,
+    "Banana Muffin": 417,
+    "Banana Smoothie": 418,
+    "Banana Chips": 419,
+    "Deep Fried Banana": 420,
+    "Banana Milk": 421,
+    "Banana Pudding": 422,
+    "Banana Cream Pie": 423,
+    "Peanut Butter And Banana Sandwich": 424,
 }
 
 DEFAULT_ITEM_CLASSIFICATIONS = {
@@ -91,9 +101,9 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Fast Switches": ItemClassification.progression,
     "Pause Switches": ItemClassification.progression,
     "Progressive Time Increase": ItemClassification.progression,
-    "+10 Time Bonus": ItemClassification.filler,
-    "+20 Time Bonus": ItemClassification.filler,
-    "+30 Time Bonus": ItemClassification.filler,
+    "+10 Time Bonus": ItemClassification.useful,
+    "+20 Time Bonus": ItemClassification.useful,
+    "+30 Time Bonus": ItemClassification.useful,
     "AiAi": ItemClassification.filler,
     "MeeMee": ItemClassification.filler,
     "Baby": ItemClassification.filler,
@@ -106,6 +116,18 @@ DEFAULT_ITEM_CLASSIFICATIONS = {
     "Tails": ItemClassification.filler,
     "Beat": ItemClassification.filler,
     "Kiryu": ItemClassification.filler,
+    "Banana Split": ItemClassification.filler,
+    "Banana Peel": ItemClassification.filler,
+    "Banana Bread": ItemClassification.filler,
+    "Banana Milkshake": ItemClassification.filler,
+    "Banana Muffin": ItemClassification.filler,
+    "Banana Smoothie": ItemClassification.filler,
+    "Banana Chips": ItemClassification.filler,
+    "Deep Fried Banana": ItemClassification.filler,
+    "Banana Milk": ItemClassification.filler,
+    "Banana Pudding": ItemClassification.filler,
+    "Banana Cream Pie": ItemClassification.filler,
+    "Peanut Butter And Banana Sandwich": ItemClassification.filler,
 }
 
 SMB2_WORLD_UNLOCKS = [
@@ -120,7 +142,7 @@ SMB2_WORLD_UNLOCKS = [
     "World 10: Dr. Bad-Boon's Base"
 ]
 
-ITEM_GROUPS = {
+ITEM_GROUPS: set = {
     "SMB2 World Unlocks": {
         "Progressive World Unlock",
         *SMB2_WORLD_UNLOCKS
@@ -168,6 +190,20 @@ ITEM_GROUPS = {
         "Tails",
         "Beat",
         "Kiryu"
+    },
+    "Filler Banana Items": {
+        "Banana Split",
+        "Banana Peel",
+        "Banana Bread",
+        "Banana Milkshake",
+        "Banana Muffin",
+        "Banana Smoothie",
+        "Banana Chips",
+        "Deep Fried Banana",
+        "Banana Milk",
+        "Banana Pudding",
+        "Banana Cream Pie",
+        "Peanut Butter And Banana Sandwich",
     }
 }
 
@@ -175,10 +211,7 @@ class BananaManiaItem(Item):
     game = "Super Monkey Ball Banana Mania"
 
 def get_random_filler_item_name(world: BananaManiaWorld) -> str:
-    return world.random.choices(
-        ["+10 Time Bonus", "+20 Time Bonus", "+30 Time Bonus"],
-        weights=[8, 1.5, 0.5],
-    )[0]
+    return world.random.choice(list(ITEM_GROUPS["Filler Banana Items"]))
 
 def create_item_with_correct_classification(world: BananaManiaWorld, name: str) -> BananaManiaItem:
     classification = DEFAULT_ITEM_CLASSIFICATIONS[name]
@@ -238,6 +271,11 @@ def create_all_items(world: BananaManiaWorld) -> None:
 
     # 5 Time increases, you start at 10 seconds, max of 60. Increases by 10 seconds each item.
     itempool += [world.create_item("Progressive Time Increase") for _ in range(5)]
+    
+    # Add in 75 extra time skip items.
+    itempool += [world.create_item("+10 Time Bonus") for _ in range(40)] 
+    itempool += [world.create_item("+20 Time Bonus") for _ in range(25)] 
+    itempool += [world.create_item("+30 Time Bonus") for _ in range(10)] 
 
     # Character items, these are just filler
     for character in ["AiAi", "MeeMee", "Baby", "GonGon", "YanYan", "Doctor",
