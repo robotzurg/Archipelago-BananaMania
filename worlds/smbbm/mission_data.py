@@ -1,5 +1,3 @@
-from numpy import diff
-
 from rule_builder.rules import CanReachLocation, Has, True_, Rule, HasAll, HasAny, OptionFilter, AtLeast, And, Or
 from .options import WorldStructure, DeluxeUnlockStyle
 from math import ceil
